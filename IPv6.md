@@ -1,9 +1,3 @@
-### 查询IPv6地址
-```shell
-dig @2001:4860:4860::8888 aaaa +noall +answer www.google.com
-```
-也可以用这个DNS服务器2001:4860:4860::8844。然后添加到/etc/hosts里面强制走IPv6。
-
 ### 阿里云添加IPv6
 参考 https://jiandanxinli.github.io/2016-08-06.html
 1. Hurricane Electric 注册并创建 IPv6 通道
@@ -26,9 +20,17 @@ nameserver 2001:4860:4860::8844
 nameserver 2001:4860:4860::8888
 ```
 5. 重启服务器, 执行ifup he-ipv6确认 IPv6 已启用
-6. 检查IPv6有没有被谷歌学术Ban掉IP
+
+### Tips
+#### 检查IPv6有没有被谷歌学术Ban掉IP
 ```
 apt-get install w3m
-w3m -6 scholar.google.com 
-w3m -4 scholar.google.com
+w3m -6 scholar.google.com  //IPv6
+w3m -4 scholar.google.com  //IPv4
 ```
+
+#### 查询IPv6地址
+```shell
+dig @2001:4860:4860::8888 aaaa +noall +answer www.google.com
+```
+也可以用这个DNS服务器2001:4860:4860::8844。然后添加到/etc/hosts里面强制走IPv6。
