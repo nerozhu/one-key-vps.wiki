@@ -34,4 +34,4 @@ w3m -4 scholar.google.com  //IPv4
 dig @2001:4860:4860::8888 aaaa +noall +answer www.google.com
 ```
 也可以用这个DNS服务器2001:4860:4860::8844。然后添加到/etc/hosts里面强制走IPv6。
-也可以使用https://asm.ca.com/zh_cn/ping.php这个网站查询ip，选一个最优的
+也可以使用这个网站[CA](https://asm.ca.com/zh_cn/ping.php)查询ip，选一个最优的
