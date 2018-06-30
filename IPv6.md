@@ -11,7 +11,25 @@ net.ipv6.conf.lo.disable_ipv6 = 0
 3. 添加6in4隧道
 ```
 vim /etc/network/interfaces
+auto lo                                                                                                                                             
+iface lo inet loopback
 
+auto eth0
+iface eth0 inet dhcp
+
+auto he-ipv6
+iface he-ipv6 inet6 v4tunnel
+address <He-IPv6>::2
+netmask 64
+remote <He-IPv4>
+local <Ali-内网IPv4>
+endpoint any
+ttl 255
+gateway <He-IPv6>::1
+up ip -6 route add 2000::/3 via ::<He-IPv4> dev he-ipv6
+up ip -6 addr add <He-IPv6>::1:1/128 dev he-ipv6
+up ip -6 addr add <He-IPv6>::2:1/128 dev he-ipv6
+down ip -6 route flush dev he-ipv6
 ```
 4. 添加IPv6DNS
 ```
